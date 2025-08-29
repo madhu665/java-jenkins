@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unique Registration</title>
+<link rel="stylesheet" href="style.css">
+  <script>
+    function validateForm()
+    {
+      const phone=document.getElementById("phone").value().trim;
+      const email=document.getElementById("email").value().trim;
+      const name = document.getElementById("name").value().trim;
+      const username = document.getElementById("username").value().trim;
+    
+    if(!name || !phone || !email || !username)
+    {
+      showCustomAlerts("fill all the fields");
+      return false;
+    }
+    else if(phone.lenght<10)
+    {
+      showCustomAlerts("invalid numbeer");
+      return false;
+    }
+   else  if(!email.include("@") || (!email.include(".")))
+    {
+      showCustomAlerts("invalide email");
+      return false;
+
+    }
+    else if(!email.include("@@")||(!email.include(".com")))
+    {
+      showCustomAlerts("bhai y galayt hai");
+      return false;
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Register</h2>
+    <form id="regForm" onsubmit="return validation()">
+     <input type="text" id="name" placeholder="Enter your name" required />
+      <input type="text" id="email" placeholder="Enter email ID" required />
+      <input type="text" id="phone" placeholder="Enter phone number" required />
+      <input type="text" id="username" placeholder="Enter your username" required />
+      <select id="domain" required>
+    <option value="" disabled selected>Domain</option>
+    <option value="Data Analyst">Data Analyst</option>
+    <option value="Software Developer">Software Developer</option>
+    <option value="Software Tester">Software Tester</option>
+</select>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <div class="custom-alert" id="alertBox"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
